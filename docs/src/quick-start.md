@@ -9,11 +9,11 @@ end
 
 # Quick Start
 
-This section will provide a brief introduction about how to use the `OptimalBranching.jl` package.
+This section provides a brief introduction to using the `OptimalBranching.jl` package.
 
 ## The maximum independent set problem
 
-We provided two simple interfaces to solve the maximum independent set problem and count the branches used in calculation.
+We provide two simple interfaces to solve the maximum independent set problem and count the branches used in the calculation.
 
 ```@repl quick-start
 using OptimalBranching, Graphs
@@ -22,7 +22,7 @@ mis_size(g) # the size of the maximum independent set (MIS)
 mis_branch_count(g) # MIS size and the number of branches used in calculation
 ```
 
-One can also select different strategies to solve the problem, which inclues 
+One can also select different strategies to solve the problem, which includes 
 * [`AbstractTableSolver`](@ref) to solve the [`BranchingTable`](@ref), 
 * [`AbstractSelector`](@ref) to select the branching variable, 
 * [`AbstractMeasure`](@ref) to measure the size of the problem, 
@@ -48,7 +48,7 @@ branch_and_reduce(MISProblem(g), branching_strategy, MISReducer(), MaxSizeBranch
 ## The optimal branching rule
 
 We first specify a branching table, which is a table of bitstrings that the rule needs to cover.
-At least one bitstring in each row of the table is needed to be covered.
+At least one bitstring in each row of the table must be covered.
 
 ```@repl quick-start
 using OptimalBranchingCore
@@ -59,12 +59,12 @@ tbl = BranchingTable(5, [
         [[1, 1, 1, 0, 0]]])
 ```
 
-Then, we generate the candidate clauses, which are the clauses forming the branching rule (a DNF formula).
+Then, we generate the candidate clauses, which are the clauses that form the branching rule (a DNF formula).
 ```@repl quick-start
 candidates = OptimalBranchingCore.candidate_clauses(tbl)
 ```
 
-For each candidate clause, we calculate the size reduction of the problem after applying the clause. Here, we use a simple measure: counting the number of variables eliminated by the clause.
+For each candidate clause, we compute the problem size reduction after applying the clause. Here, we use a simple measure: counting the number of variables eliminated by the clause.
 ```@repl quick-start
 Δρ = [length(literals(sc)) for sc in candidates]; println(Δρ)
 ```

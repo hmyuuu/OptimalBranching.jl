@@ -14,6 +14,7 @@ It contains two submodules:
 
 ## Installation
 
+```@raw html
 <p>
 OptimalBranching is a &nbsp;
     <a href="https://julialang.org">
@@ -24,6 +25,7 @@ OptimalBranching is a &nbsp;
     please <a href="https://docs.julialang.org/en/v1/manual/getting-started/">open
     Julia's interactive session (known as REPL)</a> and press <kbd>]</kbd> key in the REPL to use the package mode, then type the following command
 </p>
+```
 
 ```julia
 pkg> add OptimalBranchingCore  # for the core algorithms

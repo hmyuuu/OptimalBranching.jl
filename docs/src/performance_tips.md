@@ -4,11 +4,11 @@
 
 Solving the optimal branching rule involves solving a weighted minimum set cover problem, which is converted to an integer programming problem and solved by [`IPSolver`](@ref).
 For branching regions with a large number of variables, the performance of the solver may be the bottleneck of the whole algorithm.
-We set the default integer programming solver to `HiGHS`, which can be ~10x slower comparing with the state-of-the-art commercial solvers such as Gurobi and CPLEX.
+We set the default integer programming solver to `HiGHS`, which can be ~10x slower compared with state-of-the-art commercial solvers such as Gurobi and CPLEX.
 
 To get a better understanding of the performance of different integer programming solvers, we recommend reading [this issue](https://github.com/OptimalBranching/OptimalBranching.jl/issues/36).
 
-In the following example, we switch the integer programming solver to `SCIP` (at version 0.11) to solve the problem.
+In the following example, we switch the integer programming solver to `SCIP` (version 0.11) to solve the problem.
 
 ```@repl performance_tips
 using OptimalBranching, Graphs
@@ -34,4 +34,4 @@ branching_strategy_lp = BranchingStrategy(
 )
 mis_size(g; branching_strategy = branching_strategy_lp, reducer = MISReducer())
 ```
-The default backend is also `HiGHS`. While the result is consistent, the rule searching is usually faster.
+The default backend is also `HiGHS`. While the result is consistent, rule search is usually faster.

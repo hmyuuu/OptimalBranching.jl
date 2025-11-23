@@ -9,7 +9,7 @@ end
 
 # [OptimalBranchingCore](@id core)
 
-## Literal, Clause and DNF
+## Literals, Clauses, and DNF
 
 Literals, clauses and disjunctive normal form (DNF) are basic concepts in boolean logic, where literals are boolean variables, clauses are boolean expressions, and DNF is a disjunction of one or more conjunctions of literals.
 
@@ -43,9 +43,9 @@ c2 = Clause(bit"111", bit"101")
 dnf = DNF(c1, c2)
 ```
 
-## The branch and bound algorithm
+## The branch-and-bound algorithm
 
-The branch and bound algorithm is a method to exactly solve the combinatorial optimization problems.
+The branch-and-bound algorithm is a method for exactly solving combinatorial optimization problems.
 
 
 
